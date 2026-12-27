@@ -1,0 +1,801 @@
+:root {
+  --paper: #faf6ef;
+  --cream: #f3ece1;
+  --glaze: #1f3346;
+  --slate: #2c4a5e;
+  --kiln: #ee8a1f;
+  --ink: #1b2530;
+  --pewter: #6f7a7d;
+  --mist: #5d6873;
+  --cobalt: #1724a0;
+  --line: rgba(27, 37, 48, .12);
+  --white: #ffffff;
+  --soft: #f7f5f1;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+/* no scrolling until the intro has played out */
+html.locked, html.locked body { overflow: hidden; overscroll-behavior: none; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+em { font-style: italic; }
+
+.hero { background: var(--white); }
+.glaze { background: var(--soft); }
+
+/* fixed 3D stage sits above section backgrounds, below copy */
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity .2s linear;
+}
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* logo left, links centred */
+  align-items: center;
+  padding: 22px 56px;
+  /* solid white bar so page text and the pot pass cleanly underneath */
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.logo { display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-size: 25px; }
+.logo em { font-weight: 300; }
+.logo .mushi { color: #000; }
+.nav > nav { display: flex; gap: 38px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.nav > nav a { opacity: .85; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color .25s ease, opacity .25s ease; }
+.nav > nav a:hover, .nav > nav a:focus-visible { color: var(--cobalt); opacity: 1; }
+.nav > nav a.active { border-color: var(--kiln); opacity: 1; }
+
+/* ---------- phone menu ---------- */
+.burger { display: none; }
+.menu { display: none; }
+@media (max-width: 820px) {
+  .burger {
+    display: grid;
+    grid-column: 3;
+    justify-self: end;
+    align-content: center;
+    gap: 7px;
+    width: 44px; height: 44px;
+    margin: -10px -10px -10px 0;
+    padding: 0 10px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .burger span { display: block; height: 1.5px; background: var(--ink); transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+  .burger span:last-child { width: 62%; justify-self: end; transition: transform .45s cubic-bezier(.7, 0, .2, 1), width .3s ease; }
+  /* the two lines cross into an x */
+  .menu-open .burger span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-open .burger span:last-child { width: 100%; transform: translateY(-4.25px) rotate(-45deg); }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* under the white nav bar, over the page */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 96px 22px 32px;
+    background: var(--white);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease, visibility 0s linear .35s;
+  }
+  .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+
+  /* auto margins above the list and the foot keep the list mid-screen */
+  .menu-links { margin-top: auto; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .menu-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(34px, 10vw, 46px);
+    letter-spacing: -.02em;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .4s ease, transform .5s cubic-bezier(.2, .7, .2, 1);
+  }
+  .menu-links a i { font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .2em; color: var(--kiln); font-weight: 600; transform: translateY(-.9em); }
+  .menu-links a:active { color: var(--cobalt); }
+  .menu-open .menu-links a { opacity: 1; transform: none; }
+  .menu-open .menu-links a:nth-child(1) { transition-delay: .12s; }
+  .menu-open .menu-links a:nth-child(2) { transition-delay: .18s; }
+  .menu-open .menu-links a:nth-child(3) { transition-delay: .24s; }
+  .menu-open .menu-links a:nth-child(4) { transition-delay: .30s; }
+  .menu-foot { margin-top: auto; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--mist); }
+}
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .menu-links a { transition: none; transform: none; }
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+}
+.hero-title {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(110px, 19vw, 330px);
+  line-height: .82;
+  letter-spacing: -.045em;
+  color: var(--ink);
+  text-transform: lowercase;
+  padding: 0 4vw 4vh;
+}
+.hero-title .line:first-child { text-align: left; }
+.hero-title .line:nth-child(2) { text-align: right; }
+.hero-title .line { display: block; padding: 0 .05em .06em; }
+.hero-title .line > span { display: inline-block; transform-origin: 0 0; will-change: transform; }
+.hero-title em { color: var(--cobalt); }
+.hero-title i { font-style: normal; color: var(--kiln); }
+/* intro: title hidden until measured, then fades in small and centred while the model builds */
+.hero-title { transition: opacity .45s ease; }
+.intro .hero-title { opacity: 0; }
+.nav { transition: opacity .8s ease .7s; }
+.intro .nav, .loading .nav { opacity: 0; transition: none; }
+
+.hero-foot {
+  position: absolute;
+  left: 56px; right: 56px; bottom: 42px;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* label left, scroll cue centred */
+  align-items: end;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .8s ease .5s, transform .8s ease .5s;
+}
+.landed .hero-foot { opacity: 1; transform: none; }
+.piece { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--mist); }
+.piece strong { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--ink); }
+.kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--kiln); font-weight: 600; }
+.scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mist); }
+.scroll-cue span { width: 1px; height: 44px; background: linear-gradient(var(--kiln), transparent); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- glaze ---------- */
+.glaze {
+  position: relative;
+  min-height: 110vh;
+  display: flex;
+  align-items: center;
+  padding: 0 56px;
+}
+.glaze-copy { position: relative; z-index: 0; max-width: min(560px, 40vw); }
+.glaze h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 26px; }
+.glaze h2 em { color: var(--cobalt); }
+.glaze p { font-size: 18px; line-height: 1.7; color: var(--mist); max-width: 480px; }
+.checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 44px; max-width: 480px; }
+/* calm, Scandinavian: hairline rules, a small precise square, quiet sans labels */
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  /* gallery-caption feel: a soft, wavy italic serif */
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.checks li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); } /* close off the last row */
+.checks li::before {
+  content: "";
+  flex: none;
+  width: 14px; height: 14px;
+  border: 1px solid var(--ink);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.4 7.4c.9.6 1.6 1.3 2.3 2.2C7 7.4 8.6 5.6 10.8 4.1' fill='none' stroke='%231b2530' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* ---------- about ---------- */
+/* sits above the fixed 3D stage (z 1), so the pot disappears behind it as it scrolls up */
+.about {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Crooked House left, copy right */
+}
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 620px;
+  /* top padding clears the nav; a little extra at the bottom centres the copy on the house */
+  padding: 110px 56px 40px clamp(32px, 5vw, 88px);
+}
+.about h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 32px; }
+.about h2 em { color: var(--cobalt); }
+.about p { font-size: 18px; line-height: 1.7; color: var(--mist); max-width: 30em; }
+.about p + p { margin-top: 18px; }
+
+/* continue cue (not a link): a hairline ring with a gently bobbing arrow and a quiet small-caps label */
+.continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 52px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.continue-ring {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+.continue svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 2.2s ease-in-out infinite;
+}
+@keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .continue svg { animation: none; } }
+.about-stage { position: relative; min-height: 100vh; isolation: isolate; }
+/* subtle warm kiln-orange glow behind the house; washes in with the colour (--warm from JS) */
+.about-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(closest-side at 50% 52%, rgba(238, 138, 31, .12), rgba(238, 138, 31, .05) 50%, rgba(238, 138, 31, 0));
+  opacity: var(--warm, 0);
+  pointer-events: none;
+}
+/* drafting graph paper behind the house while it's being drawn (opacity driven from JS) */
+.about-stage::before {
+  content: "";
+  position: absolute;
+  inset: 9% 4% 6%;
+  background-image:
+    linear-gradient(rgba(23, 36, 160, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 36, 160, .12) 1px, transparent 1px),
+    linear-gradient(rgba(23, 36, 160, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 36, 160, .05) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  opacity: var(--grid, 0);
+  transform: scale(calc(.97 + .03 * var(--grid, 0)));
+  pointer-events: none;
+}
+#house { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* gallery caption under the drawing; JS sets --caption-y just below the ground line and adds
+   .drawn once the drawing has finished */
+.about .house-caption {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  left: 0;
+  right: 0;
+  top: var(--caption-y, 92%);
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--mist);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .8s ease, transform .8s ease;
+  pointer-events: none;
+}
+.about-stage.drawn .house-caption { opacity: 1; transform: none; }
+
+/* ---------- about us, continued ---------- */
+/* the same warm cream as the ceramics section; text left, video right */
+.about-more {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  display: grid;
+  /* text + photos sized to their content and centred as one group,
+     so wide screens don't open a gap in the middle */
+  grid-template-columns: minmax(0, 560px) minmax(0, 74vh);
+  justify-content: center;
+  align-items: center;
+  column-gap: clamp(40px, 6vw, 110px);
+  padding: 120px 56px 80px;
+}
+/* ---------- gallery: masonry wall of photos ---------- */
+/* cream again after the white Ceramics section; above the fixed 3D stage like the others */
+.gallery {
+  position: relative;
+  z-index: 2;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  padding: 104px 56px 64px;
+}
+.g-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
+.gallery h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin-top: 22px; }
+.gallery h2 em { color: var(--cobalt); }
+.g-head p { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--mist); max-width: 26em; text-align: right; }
+/* masonry with CSS columns: each photo keeps its own shape. The clip around it sets how much shows
+   (js/gallery.js sizes it so the collapsed section fits one screen); the columns themselves must stay
+   unconstrained or they'd spill sideways into extra columns */
+.g-clip { position: relative; overflow: hidden; transition: max-height .9s cubic-bezier(.2, .7, .2, 1); }
+.g-clip.clipped { -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.g-wall { columns: 4 260px; column-gap: 18px; }
+.g-item { cursor: zoom-in; }
+.g-item:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+/* load more: the same quiet ring + small caps as the About "continue" cue */
+.g-foot { display: flex; justify-content: center; margin-top: 18px; }
+.g-more { display: inline-flex; align-items: center; gap: 14px; padding: 6px 4px; background: none; border: 0; cursor: pointer; font: 500 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+.g-more-ring { position: relative; width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 50%; transition: background .3s, border-color .3s; }
+.g-more-ring::before, .g-more-ring::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1px; background: currentColor; transform: translate(-50%, -50%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.g-more-ring::after { transform: translate(-50%, -50%) rotate(90deg); }
+.g-more.less .g-more-ring::after { transform: translate(-50%, -50%) rotate(0deg); } /* plus turns to minus */
+.g-more:hover { color: var(--cobalt); }
+.g-more:hover .g-more-ring { border-color: var(--cobalt); }
+.g-item { position: relative; margin: 0 0 18px; break-inside: avoid; overflow: hidden; background: #ece8e1; }
+.g-item img { display: block; width: 100%; height: auto; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.g-item:hover img { transform: scale(1.04); }
+/* optional caption from the JSON, slides up on hover */
+/* placeholder tile: holds the photo's shape, with a faint frame and "photo" mark */
+.g-empty { aspect-ratio: var(--ar); border: 1px solid var(--line); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(27, 37, 48, .025) 14px 15px), #efebe4; }
+.g-empty::after { content: "Photo"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 15px; color: rgba(93, 104, 115, .6); }
+
+/* ---------- commissions: copy + steps left, enquiry form right ---------- */
+.commissions {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 640px);
+  justify-content: center;
+  column-gap: clamp(48px, 8vw, 140px);
+  padding: 120px 56px 130px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.cm-copy { position: sticky; top: 110px; align-self: start; }
+.commissions h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 32px; }
+.commissions h2 em { color: var(--cobalt); }
+.cm-copy > p { font-size: 17px; line-height: 1.7; color: var(--mist); max-width: 30em; }
+
+.cm-bowl { position: relative; margin-top: 20px; aspect-ratio: 1 / .8; max-width: 460px; }
+.cm-bowl canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; } /* js/bowl.js fades it in */
+.cm-form { position: relative; display: flex; flex-direction: column; gap: 30px; padding-top: 8px; }
+.cm-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 28px; }
+/* fields: a small caps label over a single underline */
+.cm-field { display: flex; flex-direction: column; gap: 8px; }
+.cm-field > span, .cm-form legend { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--ink); }
+.cm-field em, .cm-form legend em { font-style: normal; font-weight: 400; letter-spacing: .1em; color: var(--mist); text-transform: none; margin-left: 6px; }
+.cm-field input, .cm-field textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(27, 37, 48, .28);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0 10px;
+  font: 400 19px/1.4 var(--serif);
+  color: var(--ink);
+  transition: border-color .25s;
+}
+.cm-field textarea { resize: vertical; min-height: 110px; }
+.cm-field input::placeholder, .cm-field textarea::placeholder { color: rgba(93, 104, 115, .55); font-style: italic; }
+.cm-field input:hover, .cm-field textarea:hover { border-bottom-color: var(--ink); }
+.cm-field input:focus, .cm-field textarea:focus { outline: none; border-bottom: 1px solid var(--cobalt); box-shadow: 0 1px 0 var(--cobalt); }
+
+/* chips: what kind of piece */
+.cm-form legend { padding: 0; margin-bottom: 14px; }
+.cm-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cm-chips legend { width: 100%; }
+.cm-chips label, .cm-seg label { position: relative; cursor: pointer; }
+.cm-chips input, .cm-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.cm-chips span { display: inline-block; padding: 10px 18px; border: 1px solid rgba(27, 37, 48, .22); border-radius: 999px; font-size: 14px; transition: background .25s, color .25s, border-color .25s; }
+.cm-chips label:hover span { border-color: var(--ink); }
+.cm-chips input:checked + span { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.cm-chips input:focus-visible + span, .cm-seg input:focus-visible + span { outline: 1px solid var(--cobalt); outline-offset: 3px; }
+
+/* the two extra questions, side by side as segmented switches */
+.cm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 26px 0 4px; border-top: 1px solid var(--line); }
+.cm-seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid rgba(27, 37, 48, .22); border-radius: 999px; }
+.cm-seg span { display: block; text-align: center; padding: 10px 12px; border-radius: 999px; font-size: 14px; color: var(--mist); transition: background .3s, color .3s; }
+.cm-seg label:hover span { color: var(--ink); }
+.cm-seg input:checked + span { background: var(--ink); color: #fff; }
+
+/* follow-up fields slide open under the question that asks for them */
+.cm-more { display: grid; grid-template-rows: 0fr; margin-top: -30px; opacity: 0; transition: grid-template-rows .55s cubic-bezier(.2, .7, .2, 1), opacity .4s ease, margin-top .55s cubic-bezier(.2, .7, .2, 1), visibility .55s; visibility: hidden; }
+.cm-more-in { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 30px; }
+.cm-form:has(#cm-biz-yes:checked) .cm-biz,
+.cm-form:has(#cm-deliver:checked) .cm-delivery,
+.cm-form:has([name="handover"][value="pickup"]:checked) .cm-pickup { grid-template-rows: 1fr; opacity: 1; margin-top: 0; visibility: visible; }
+.cm-more-in .cm-row:first-child, .cm-more-in > .cm-field:first-child { padding-top: 2px; }
+.cm-note { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--mist); padding-left: 14px; border-left: 2px solid var(--kiln); }
+
+/* send: the ring-and-arrow motif used for the page's other calls to action */
+.cm-send { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line); }
+.cm-send p { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--mist); }
+.cm-submit { display: inline-flex; align-items: center; gap: 16px; padding: 0; background: none; border: 0; cursor: pointer; font: 500 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); transition: color .25s; }
+.cm-ring { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cobalt); color: #fff; transition: transform .45s cubic-bezier(.2, .7, .2, 1), background .25s; }
+.cm-ring svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cm-submit:hover { color: var(--cobalt); }
+.cm-submit:hover .cm-ring { transform: translateX(6px); }
+.cm-submit:focus-visible { outline: none; }
+.cm-submit:focus-visible .cm-ring { outline: 1px solid var(--cobalt); outline-offset: 4px; }
+
+/* thank-you state (shown in place of the form once sent) */
+.cm-form.sent > :not(.cm-thanks) { display: none; }
+.cm-thanks { padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cm-thanks h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; margin: 16px 0 14px; }
+.cm-thanks h3 em { color: var(--cobalt); }
+.cm-thanks p { color: var(--mist); font-size: 16px; line-height: 1.7; }
+@media (prefers-reduced-motion: reduce) { .cm-more { transition: none; } }
+
+.cm-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cm-send .cm-error { flex-basis: 100%; font-family: var(--sans); font-style: normal; font-size: 14px; color: #b3261e; }
+.cm-submit[disabled] { cursor: progress; opacity: .6; }
+.cm-submit[disabled] .cm-ring { transform: none; }
+.cm-send .cm-privacy { flex-basis: 100%; font-family: var(--sans); font-style: normal; font-size: 13px; line-height: 1.6; color: var(--mist); }
+.cm-privacy a, .pv a { color: var(--ink); border-bottom: 1px solid rgba(27, 37, 48, .3); transition: color .25s, border-color .25s; }
+.cm-privacy a:hover, .pv a:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+/* ---------- footer ---------- */
+.foot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  row-gap: 22px;
+  padding: 48px 56px 40px;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+}
+.foot .logo { justify-self: start; }
+.foot-where { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--mist); }
+.foot-links { justify-self: end; display: flex; gap: 30px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.foot-links a { opacity: .85; transition: color .25s, opacity .25s; }
+.foot-links a:hover, .foot-links a:focus-visible { color: var(--cobalt); opacity: 1; }
+.foot-small { grid-column: 1 / -1; justify-self: stretch; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mist); }
+.foot-small a { color: var(--ink); border-bottom: 1px solid rgba(27, 37, 48, .25); transition: color .25s, border-color .25s; }
+.foot-small a:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+/* ---------- privacy notice page ---------- */
+.pv { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 160px 32px 120px; }
+.pv h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 18px; }
+.pv h1 em { color: var(--cobalt); }
+.pv-updated { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--mist); margin-bottom: 40px; }
+.pv-lead { font-size: 18px; line-height: 1.7; color: var(--ink); padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.pv h2 { display: flex; gap: 16px; align-items: baseline; font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 48px 0 14px; }
+.pv h2 i { font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .2em; font-weight: 600; color: var(--kiln); }
+.pv p, .pv li { font-size: 16px; line-height: 1.75; color: var(--mist); }
+.pv p + p, .pv ul + p { margin-top: 12px; }
+.pv ul { margin: 12px 0 0; padding-left: 20px; }
+.pv li + li { margin-top: 6px; }
+.pv strong { color: var(--ink); font-weight: 500; }
+/* things the owners still need to fill in before going live */
+.todo { background: rgba(238, 138, 31, .16); color: var(--ink); padding: 1px 5px; border-radius: 3px; }
+
+/* ---------- gallery slideshow (lightbox) ---------- */
+html.lb-open, html.lb-open body { overflow: hidden; }
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 50; /* over the nav */
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  grid-template-rows: auto 1fr auto;
+  background: var(--soft);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.lb.open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.lb-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; }
+.lb-count { font-size: 11px; letter-spacing: .22em; color: var(--kiln); font-weight: 600; }
+.lb-close { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; cursor: pointer; font: 500 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+.lb-close::after { content: "\00d7"; font-size: 26px; font-weight: 300; line-height: .7; }
+.lb-close:hover { color: var(--cobalt); }
+.lb-close:focus, .lb-prev:focus, .lb-next:focus { outline: none; }
+.lb-close:focus-visible, .lb-prev:focus-visible, .lb-next:focus-visible { outline: 1px solid var(--cobalt); outline-offset: 5px; }
+.lb-strip button:focus-visible { outline-offset: 2px; opacity: 1; }
+.lb-stage { grid-column: 2; margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.lb-img { display: block; max-width: 100%; max-height: calc(100vh - 190px); width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 60px -40px rgba(27, 37, 48, .5); transition: opacity .3s ease; }
+.lb-img.loading { opacity: 0; }
+.lb-prev, .lb-next { align-self: center; justify-self: center; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--ink); border-radius: 50%; background: none; cursor: pointer; color: var(--ink); transition: color .25s, border-color .25s, background .25s; }
+.lb-prev:hover, .lb-next:hover { color: var(--cobalt); border-color: var(--cobalt); }
+.lb-prev svg, .lb-next svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.lb-prev { grid-column: 1; grid-row: 2; }
+.lb-next { grid-column: 3; grid-row: 2; }
+/* thumbnail strip: scroll along it to browse the whole gallery */
+.lb-strip { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; padding: 14px 28px 22px; scrollbar-width: thin; }
+.lb-strip button { flex: none; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; opacity: .45; outline: 1px solid transparent; outline-offset: 2px; transition: opacity .25s, outline-color .25s; }
+.lb-strip button:hover { opacity: .8; }
+.lb-strip button[aria-current="true"] { opacity: 1; outline-color: var(--cobalt); }
+.lb-strip img { display: block; height: 100%; width: auto; }
+
+/* ---------- ceramics: copy left, vertical carousel of 3D pieces right ---------- */
+/* white after the cream About section; above the fixed 3D stage like the other sections */
+.ceramics {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cer-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 110px 40px 40px clamp(32px, 5vw, 88px);
+}
+.ceramics h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 32px; }
+.ceramics h2 em { color: var(--cobalt); }
+.cer-copy > p { font-size: 18px; line-height: 1.7; color: var(--mist); max-width: 30em; }
+.cer-copy > p + p { margin-top: 18px; } /* same paragraph spacing as the About sections */
+/* the piece in the middle of the carousel: labels stack in one cell and cross-fade */
+.cer-now { list-style: none; display: grid; margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line); width: min(100%, 30em); }
+.cer-now li {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.cer-now li.on { opacity: 1; transform: none; transition-delay: .25s; }
+.cer-now i { font-style: normal; font-size: 11px; letter-spacing: .2em; color: var(--kiln); font-weight: 600; padding-top: 9px; }
+.cer-now strong { font-family: var(--serif); font-weight: 300; font-size: 30px; }
+.cer-now small { grid-column: 2; margin-top: 4px; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--mist); }
+
+.cer-stage { position: relative; min-height: 100vh; }
+/* the photos stack in the middle; js/ceramics.js moves each one to its place in the column.
+   the track's edges fade out, so the pieces above and below just peek in */
+.cer-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 1%, #000 22%, #000 78%, transparent 99%);
+  mask-image: linear-gradient(transparent 1%, #000 22%, #000 78%, transparent 99%);
+}
+.cer-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  /* each photo keeps its own shape, fitted inside 68% of the column by 58% of the stage */
+  aspect-ratio: var(--ar);
+  width: min(68%, calc(58vh * var(--ar)));
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  box-shadow: 0 30px 50px -36px rgba(27, 37, 48, .45);
+  transition: transform 1.25s cubic-bezier(.65, 0, .35, 1), opacity 1.25s cubic-bezier(.65, 0, .35, 1);
+  will-change: transform, opacity;
+}
+.cer-slide:first-child { opacity: 1; } /* before the script runs */
+.cer-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cer-slide.near { cursor: pointer; }
+
+/* piece numbers: a quiet vertical index, the current one marked in kiln orange */
+.cer-steps { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
+.cer-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: .2em;
+  color: var(--mist);
+  opacity: .55;
+  cursor: pointer;
+  transition: opacity .3s, color .3s;
+}
+.cer-steps button::before { content: ""; width: 14px; height: 1px; background: currentColor; transition: width .4s cubic-bezier(.2, .7, .2, 1); }
+.cer-steps button:hover { opacity: 1; }
+.cer-steps button[aria-current="true"] { opacity: 1; color: var(--kiln); }
+.cer-steps button[aria-current="true"]::before { width: 34px; }
+
+.about-more-copy { max-width: 560px; }
+.about-more h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 32px; }
+.about-more h2 em { color: var(--cobalt); }
+.about-more p { font-size: 18px; line-height: 1.7; color: var(--mist); max-width: 30em; }
+.about-more p + p { margin-top: 18px; }
+/* pull-quote: a big hanging cobalt quote mark, the line in the soft wavy italic, a small caption */
+.mushi-quote {
+  position: relative;
+  margin: 44px 0 0;
+  padding: 56px 0 0 0;
+  border-top: 1px solid var(--line);
+  max-width: 30em;
+}
+.mushi-quote blockquote { margin: 0; }
+.about-more .mushi-quote p {
+  position: relative;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--ink);
+  max-width: none;
+  padding-left: .9em; /* room for the hanging opening mark */
+}
+/* opening mark hangs large and pale in the margin; closing mark sits small and cobalt at the end */
+.about-more .mushi-quote p::before {
+  content: "\201C";
+  position: absolute;
+  left: -.04em;
+  top: -.38em;
+  font-size: 3.4em;
+  line-height: 1;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--cobalt);
+  opacity: .9;
+}
+.about-more .mushi-quote p::after {
+  content: "\201D";
+  margin-left: .08em;
+  color: var(--cobalt);
+}
+.mushi-quote figcaption {
+  display: flex;
+  align-items: center; /* rule, Mushi and the caps share one centre line */
+  gap: 14px;
+  margin-top: 22px;
+  padding-left: calc(clamp(26px, 2.4vw, 34px) * .9);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+/* "Mushi" set like a signature, with a short rule leading into it */
+.mushi-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  padding-bottom: .08em; /* italic descends a touch; lift it onto the caps' centre */
+  color: var(--kiln);
+}
+.mushi-word::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+/* personal photos laid like overlapping prints (product shots are saved in img/ for later) */
+.about-more-photos {
+  /* three prints laid on top of each other: the wheel shot behind on the right,
+     the Atomium print overlapping its left edge, the castle print across the
+     bottom. The box is 10:11 and the column is capped at 74vh, so it fits on screen */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 11;
+}
+.print { position: absolute; margin: 0; }
+.print img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--line); }
+.print-atom img, .print-castle img {
+  border: 10px solid var(--soft);
+  box-shadow: 0 18px 40px -22px rgba(27,37,48,.35);
+}
+.print-wheel  { top: 0; right: 0; width: 56%; aspect-ratio: 3 / 4.4; z-index: 1; }
+.print-wheel img { object-position: 55% 60%; }
+.print-atom   { top: 9%; left: 0; width: 47%; aspect-ratio: 4 / 5; z-index: 2; }
+.print-atom img { object-position: 55% 35%; }
+.print-castle { bottom: 0; left: 14%; width: 56%; aspect-ratio: 4 / 3; z-index: 3; }
+.print-castle img { object-position: 70% 50%; }
+/* a gentle float: each print drifts on its own slow cycle, so they never move in step */
+.print { animation: print-float 7s ease-in-out infinite; }
+.print-wheel  { animation-duration: 8.5s; animation-delay: -2s; }
+.print-atom   { animation-duration: 6.5s; animation-delay: -4.5s; --tilt: -.4deg; }
+.print-castle { animation-duration: 7.5s; animation-delay: -1s; --tilt: .35deg; }
+@keyframes print-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(var(--tilt, 0deg)); }
+}
+@media (prefers-reduced-motion: reduce) { .print { animation: none; } }
+
+@media (max-width: 820px) {
+  .nav { padding: 20px 22px; }
+  .nav > nav { display: none; }
+  .hero-foot { left: 22px; right: 22px; bottom: 28px; }
+  .scroll-cue { display: none; }
+  /* phones: the title sits at the top and the pot gets the space between it and the label
+     (main.js measures that gap), so nothing overlaps the lettering */
+  .hero-title { justify-content: flex-start; padding: calc(72px + 5vh) 22px 0; font-size: clamp(84px, 27vw, 170px); }
+  /* glaze: the top of the section is left empty for the pot, the copy runs full width below */
+  .glaze { display: block; min-height: 0; padding: calc(64px + 50vh) 22px 90px; }
+  .glaze-copy { max-width: none; }
+  .checks { column-gap: 20px; }
+  .checks li { font-size: 16px; gap: 10px; }
+  .about { grid-template-columns: 1fr; }
+  .about-copy { padding: 20px 22px 80px; }
+  .continue { margin-top: 40px; }
+  .about-stage { order: -1; }
+  .about-stage { min-height: 80vh; }
+  .about-more { grid-template-columns: 1fr; row-gap: 40px; padding: 90px 22px 60px; }
+  .about-more-photos { justify-self: stretch; width: 100%; }
+  .ceramics { grid-template-columns: 1fr; }
+  .cer-copy { padding: 90px 22px 10px; }
+  .cer-now { margin-top: 36px; }
+  .cer-stage { min-height: 78vh; }
+  .cer-steps { display: none; } /* no room beside the photo: tap a peeking photo instead */
+  .cer-slide { width: min(78%, calc(56vh * var(--ar))); }
+  .gallery { padding: 90px 22px 50px; }
+  .lb { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+  .lb-stage { grid-column: 1; padding: 0 14px; }
+  .lb-prev, .lb-next { display: none; } /* swipe instead */
+  .lb-img { max-height: calc(100vh - 180px); }
+  .lb-strip { padding: 12px 14px 18px; }
+  .lb-strip button { height: 52px; }
+  .g-head { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 36px; }
+  .g-head p { text-align: left; }
+  .g-wall { columns: 2; column-gap: 10px; }
+  .g-item { margin-bottom: 10px; }
+  .cm-copy { position: static; }
+  .foot { grid-template-columns: 1fr; justify-items: start; padding: 44px 22px 34px; }
+  .foot-links { justify-self: start; flex-wrap: wrap; gap: 14px 26px; }
+  .pv { padding: 120px 22px 90px; }
+  .commissions { grid-template-columns: 1fr; row-gap: 56px; padding: 90px 22px 90px; }
+  .cm-row, .cm-options { grid-template-columns: 1fr; }
+  .cm-field input, .cm-field textarea { font-size: 18px; }
+}

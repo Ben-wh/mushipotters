@@ -1,0 +1,231 @@
+{
+  "_howTo": "Put the photo in img/gallery/ and add an entry to \"photos\" below. Only src and alt are needed; w and h (the image size in pixels) are optional but stop the wall jumping while photos load. Photos appear in the order listed. While the list is empty the gallery shows placeholder tiles.",
+  "_example": {
+    "src": "img/gallery/kiln-opening.jpg",
+    "alt": "Bowls fresh out of the kiln"
+  },
+  "photos": [
+    {
+      "src": "img/gallery/cobalt-drip-vase.jpg",
+      "alt": "Cobalt vase with white drips and a ruffled rim",
+      "w": 800,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/torn-rim-vessel.jpg",
+      "alt": "Sculptural white vessel with a torn rim and teal glaze pooling inside",
+      "w": 1000,
+      "h": 942
+    },
+    {
+      "src": "img/gallery/moon-jar.jpg",
+      "alt": "Round moon jar, deep cobalt over white",
+      "w": 800,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/cockerel-jug.jpg",
+      "alt": "White jug shaped like a cockerel, with an ochre feathered body",
+      "w": 1000,
+      "h": 807
+    },
+    {
+      "src": "img/gallery/swirl-bud-vases.jpg",
+      "alt": "Two bud vases swirled in cobalt and white",
+      "w": 1000,
+      "h": 936
+    },
+    {
+      "src": "img/gallery/torn-rim-vessel-orange.jpg",
+      "alt": "Torn-rim vessel, speckled blue outside and bright orange within",
+      "w": 1000,
+      "h": 859
+    },
+    {
+      "src": "img/gallery/curl-handle-jugs.jpg",
+      "alt": "Two jugs with curled handles in a blue and white drip glaze",
+      "w": 937,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/candlelit-warming-dish.jpg",
+      "alt": "Roast potatoes in a blue-rimmed dish on a candlelit warmer",
+      "w": 988,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/orange-mugs.jpg",
+      "alt": "Mugs lined in orange, with fresh oranges",
+      "w": 781,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/curl-handle-ewer.jpg",
+      "alt": "Tall dark ewer with curling handles among plants",
+      "w": 895,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/jug-of-roses.jpg",
+      "alt": "White and blue jug full of pink roses",
+      "w": 1000,
+      "h": 880
+    },
+    {
+      "src": "img/gallery/lavenham-mug.jpg",
+      "alt": "Cobalt mug stamped Lavenham",
+      "w": 890,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/blue-colander.jpg",
+      "alt": "Turquoise colander bowl with apples and grapes",
+      "w": 1000,
+      "h": 940
+    },
+    {
+      "src": "img/gallery/nutcracker-bowl.jpg",
+      "alt": "Cobalt bowl with chopsticks in front of a nutcracker print",
+      "w": 813,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/garden-tealight-set.jpg",
+      "alt": "Tealight dish and cups set out on a white garden seat",
+      "w": 1000,
+      "h": 911
+    },
+    {
+      "src": "img/gallery/pumpkin-lanterns.jpg",
+      "alt": "Ceramic pumpkin lanterns with autumn apples",
+      "w": 750,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/pumpkin-lanterns-lit.jpg",
+      "alt": "Pumpkin lanterns glowing in the dark",
+      "w": 750,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/blossom-mugs.jpg",
+      "alt": "Mugs on a cherry blossom cloth",
+      "w": 1000,
+      "h": 681
+    },
+    {
+      "src": "img/gallery/stacked-blue-mugs.jpg",
+      "alt": "Stacked cobalt mugs with a pale drip",
+      "w": 1000,
+      "h": 935
+    },
+    {
+      "src": "img/gallery/baking-dish.jpg",
+      "alt": "Divided baking dish with a green rim, beside onions and herbs",
+      "w": 1000,
+      "h": 994
+    },
+    {
+      "src": "img/gallery/gratin-dish.jpg",
+      "alt": "Gratin in a green-rimmed dish with garlic and a grater",
+      "w": 1000,
+      "h": 918
+    },
+    {
+      "src": "img/gallery/fruit-platter.jpg",
+      "alt": "Platter of lemons and a lidded jar on a farmhouse table",
+      "w": 749,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/clay-cottage.jpg",
+      "alt": "Our thatched cottage modelled in clay for Christmas",
+      "w": 750,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/greenware-bud-vases.jpg",
+      "alt": "Rows of unfired bud vases drying in the studio",
+      "w": 931,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/bisque-egg-vases.jpg",
+      "alt": "Egg-shaped vases waiting to be glazed",
+      "w": 1000,
+      "h": 750
+    },
+    {
+      "src": "img/gallery/studio-greenware.jpg",
+      "alt": "Freshly thrown bowls in the studio",
+      "w": 750,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/carving-warmers.jpg",
+      "alt": "Carving holes into clay food warmers",
+      "w": 562,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/clay-bird.jpg",
+      "alt": "A clay bird sculpture in progress",
+      "w": 750,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/mug-batch.jpg",
+      "alt": "A whole batch of cobalt-lined mugs",
+      "w": 1000,
+      "h": 523
+    },
+    {
+      "src": "img/gallery/mug-batch-close.jpg",
+      "alt": "Mugs from the batch up close",
+      "w": 1000,
+      "h": 525
+    },
+    {
+      "src": "img/gallery/wood-burner-mugs.jpg",
+      "alt": "Mugs warming above the wood burner",
+      "w": 750,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/market-stall.jpg",
+      "alt": "Our stall at an outdoor market",
+      "w": 800,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/market-stall-dogs.jpg",
+      "alt": "The market stall, with three shelties on guard",
+      "w": 839,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/studio-dogs.jpg",
+      "alt": "Our three shelties",
+      "w": 839,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/supper-platter.jpg",
+      "alt": "Supper served on a hand-thrown platter",
+      "w": 800,
+      "h": 1000
+    },
+    {
+      "src": "img/gallery/toffee-apples.jpg",
+      "alt": "Toffee apples cooling in the kitchen",
+      "w": 1000,
+      "h": 933
+    },
+    {
+      "src": "img/gallery/divided-dish.jpg",
+      "alt": "Divided dish with a green drip rim",
+      "w": 1000,
+      "h": 995
+    }
+  ]
+}

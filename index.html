@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('intro', 'locked')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mushi Potters — handthrown stoneware</title>
+  <link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#"><span class="mushi">mushi</span> <em>potters</em></a>
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#ceramics">Ceramics</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#commissions">Commissions</a>
+    </nav>
+
+    <!-- phones: hamburger + full-screen menu -->
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+    <div class="menu" id="menu">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="#about"><i>01</i>About Us</a>
+        <a href="#ceramics"><i>02</i>Ceramics</a>
+        <a href="#gallery"><i>03</i>Gallery</a>
+        <a href="#commissions"><i>04</i>Commissions</a>
+      </nav>
+      <p class="menu-foot">Hand thrown in Lavenham, Suffolk</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line"><span>mushi</span></span>
+        <span class="line"><span><em>potters</em></span></span>
+      </h1>
+
+      <div class="hero-foot">
+        <div class="piece">
+          <span class="kicker">Stoneware</span>
+          <strong>Bud Vase</strong>
+          <span>Hand thrown in Lavenham</span>
+        </div>
+        <div class="scroll-cue"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <section class="glaze" id="glaze">
+      <div class="glaze-copy">
+        <span class="kicker">Our Glaze</span>
+        <h2>Handmade from <em>natural materials</em>.</h2>
+        <p>Each of our glaze formulas are custom made from oxides and painted onto perfectly crafted stoneware.</p>
+        <ul class="checks">
+          <li>Dishwasher safe</li>
+          <li>Oven safe</li>
+          <li>Microwavable</li>
+          <li>Weather resistant</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- About us: slides up over the pot. the Crooked House on the left, copy on the right -->
+    <section class="about" id="about" aria-label="About us">
+      <div class="about-stage">
+        <canvas id="house" aria-label="Line drawing of the Crooked House, Lavenham" role="img"></canvas>
+        <p class="house-caption">The Crooked House, Lavenham - Suffolk</p>
+      </div>
+      <div class="about-copy">
+        <span class="kicker">About us</span>
+        <h2>A family pottery in <em>Lavenham</em>.</h2>
+        <p>Mushi Potters is a small family workshop near the old wool town of Lavenham, Suffolk. Every piece is thrown by hand, glazed with recipes we mix ourselves and fired in small batches.</p>
+        <p>We make things to be used every day, and no two are quite alike - a little like the crooked house down the road.</p>
+        <div class="continue">
+          <span class="continue-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" /></svg>
+          </span>
+          Continue &ldquo;About us&rdquo;
+        </div>
+      </div>
+    </section>
+
+    <!-- About us, continued: text on the left, two photos on the right -->
+    <section class="about-more" id="about-more" aria-label="About us, continued">
+      <div class="about-more-copy">
+        <span class="kicker">About us - Continued</span>
+        <h2>Meet <em>Mushi</em>.</h2>
+        <p>We’re Reuben and Katherine Hutchings, a husband-and-wife ceramics duo working out of our 16th-century thatched cottage. Each piece that leaves our studio is made slowly and intentionally from start to finish allowing for intricate details and custom designs.</p>
+        <figure class="mushi-quote">
+          <blockquote><p>To embrace imperfections in ceramic form</p></blockquote>
+          <figcaption><span class="mushi-word">Mushi</span> Inspired by the Japanese philosophy</figcaption>
+        </figure>
+      </div>
+      <div class="about-more-photos">
+        <figure class="print print-wheel"><img src="img/wheel.jpg" alt="Throwing a pot on the wheel in the studio" loading="lazy" decoding="async"></figure>
+        <figure class="print print-atom"><img src="img/atomium.jpg" alt="Reuben and Katherine Hutchings in front of the Atomium, Brussels" loading="lazy" decoding="async"></figure>
+        <figure class="print print-castle"><img src="img/neuschwanstein.jpg" alt="Reuben and Katherine Hutchings at Neuschwanstein Castle, Bavaria" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <!-- Ceramics: copy on the left, a vertical carousel of photos on the right (js/ceramics.js) -->
+    <section class="ceramics" id="ceramics" aria-label="Ceramics">
+      <div class="cer-copy">
+        <span class="kicker">Ceramics</span>
+        <h2>Thrown for the <em>table</em>.</h2>
+        <p>Tableware, kitchen pieces and one-off gallery work, all thrown, glazed and fired in our studio. We make pottery for every day use from a plethora of different designs and colours.</p>
+        <p>Developed straight from our own kitchen, we keep the experience of outstanding stoneware at the heart of our ideas.</p>
+        <p>We also offer commissions, working with you to bring your perfect stoneware ideas to life.</p>
+        <!-- "now showing": follows the carousel -->
+        <ol class="cer-now" aria-live="polite">
+          <li class="on"><i>01</i><strong>Coffee set</strong><small>Moss green over pale stoneware</small></li>
+          <li><i>02</i><strong>Matcha set</strong><small>Celadon rims on white</small></li>
+          <li><i>03</i><strong>Fern dish</strong><small>Inspired by our ancient local Suffolk potters, the East Anglo Saxons.</small></li>
+          <li><i>04</i><strong>Warming jugs</strong><small>Perfect for the buffet table.</small></li>
+          <li><i>05</i><strong>Coffee cups</strong><small>French inspired - To remind us of sunny days.</small></li>
+          <li><i>06</i><strong>Jug &amp; creamer</strong><small>Sage green, with an ergonomic loop handle</small></li>
+          <li><i>07</i><strong>Warmer mug</strong><small>For drinks that stay hot while we are busy, and gravy that stays hot for everyone.</small></li>
+          <li><i>08</i><strong>Paint palette</strong><small>Splashes of radiant colour to brighten your day.</small></li>
+          <li><i>09</i><strong>Grater trays</strong><small>Serve beautifully with no mess.</small></li>
+        </ol>
+      </div>
+      <div class="cer-stage">
+        <div class="cer-track">
+          <figure class="cer-slide" style="--ar: 1396 / 1600"><img src="img/ceramics/tea-set.jpg" alt="Tea pot, mugs and a creamer, dipped in moss green over pale stoneware" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1317 / 1600"><img src="img/ceramics/matcha-set.jpg" alt="Matcha bowl, two cups and a tray with celadon green rims, beside a bamboo whisk" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1600 / 1289"><img src="img/ceramics/fern-dish.jpg" alt="Green drip-glazed dish with two curled fern handles" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1303 / 1600"><img src="img/ceramics/warming-jugs.jpg" alt="Two lidded cobalt and white jugs warming on tealight stands" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1600 / 1509"><img src="img/ceramics/big-cups.jpg" alt="Two large speckled blue cups with lime and lilac handles" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1280 / 1600"><img src="img/ceramics/jug-and-creamer.jpg" alt="A tall sage green jug of roses and a small green creamer" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1200 / 1600"><img src="img/ceramics/warmer-mug.jpg" alt="A tall navy and speckled mug with a yellow handle, on a tealight warmer" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1444 / 1600"><img src="img/ceramics/paint-palette.jpg" alt="An orange and green glazed paint palette with a water pot and brushes" decoding="async"></figure>
+          <figure class="cer-slide" style="--ar: 1394 / 1600"><img src="img/ceramics/grater-trays.jpg" alt="Square cobalt and orange trays catching cheese under box graters" decoding="async"></figure>
+        </div>
+        <nav class="cer-steps" aria-label="Choose a piece">
+          <button type="button" aria-current="true" aria-label="Show piece 1">01</button>
+          <button type="button" aria-label="Show piece 2">02</button>
+          <button type="button" aria-label="Show piece 3">03</button>
+          <button type="button" aria-label="Show piece 4">04</button>
+          <button type="button" aria-label="Show piece 5">05</button>
+          <button type="button" aria-label="Show piece 6">06</button>
+          <button type="button" aria-label="Show piece 7">07</button>
+          <button type="button" aria-label="Show piece 8">08</button>
+          <button type="button" aria-label="Show piece 9">09</button>
+        </nav>
+      </div>
+    </section>
+    <!-- Gallery: a masonry wall of photos, built by js/gallery.js from data/gallery.json -->
+<section class="gallery" id="gallery" aria-label="Gallery">
+      <div class="g-head">
+        <div>
+          <span class="kicker">Gallery</span>
+          <h2>From the <em>studio</em>.</h2>
+        </div>
+        <p>Images from @mushipotters on Instagram</p>
+      </div>
+      <!-- the wall is clipped to fit the section; "Load more" opens it up a screen at a time -->
+      <div class="g-clip"><div class="g-wall"></div></div>
+      <div class="g-foot"><button class="g-more" type="button" hidden><span class="g-more-ring" aria-hidden="true"></span><span class="g-more-text">Load more</span></button></div>
+    </section>
+    <!-- Commissions: enquiry form. Design only for now: js/commissions.js stops the submit and shows the
+         thank-you state; wire the real sending up there later -->
+    <section class="commissions" id="commissions" aria-label="Commissions">
+      <div class="cm-copy">
+        <span class="kicker">Commissions</span>
+        <h2>Made <em>specially</em>.</h2>
+        <p>A dinner service for the family, beautiful stoneware for your business, a one-off piece for someone special. Tell us what you have in mind and we'll come back to you with ideas, a quote and a rough timeline.</p>
+        <!-- the noodle bowl, drawn by js/bowl.js: rises into frame as you scroll -->
+        <div class="cm-bowl"><canvas id="bowl" aria-hidden="true"></canvas></div>
+      </div>
+
+      <form class="cm-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Web3Forms: the access key is public by design (it only lets this form email the inbox it was made for) -->
+        <input type="hidden" name="access_key" value="4c8d163e-6c9d-46c6-a229-cf7cc6a59da5">
+        <input type="hidden" name="subject" value="New commission enquiry from the website">
+        <input type="hidden" name="from_name" value="mushi potters website">
+        <!-- spam trap: hidden from people, bots tick it and get dropped -->
+        <input type="checkbox" name="botcheck" class="cm-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cm-row">
+          <label class="cm-field"><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label class="cm-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="cm-row">
+          <label class="cm-field"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="cm-field"><span>Needed by <em>optional</em></span><input name="date" type="text" placeholder="e.g. late spring"></label>
+        </div>
+
+        <fieldset class="cm-chips">
+          <legend>What are you after?</legend>
+          <label><input type="checkbox" name="kind" value="tableware"><span>Tableware</span></label>
+          <label><input type="checkbox" name="kind" value="mugs"><span>Mugs &amp; cups</span></label>
+          <label><input type="checkbox" name="kind" value="kitchen"><span>Kitchen pieces</span></label>
+          <label><input type="checkbox" name="kind" value="gift"><span>A gift</span></label>
+          <label><input type="checkbox" name="kind" value="one-off"><span>One-off piece</span></label>
+          <label><input type="checkbox" name="kind" value="other"><span>Something else</span></label>
+        </fieldset>
+
+        <label class="cm-field"><span>Tell us about it</span><textarea name="message" rows="4" placeholder="Pieces, quantities, colours, sizes…" required></textarea></label>
+
+        <!-- the two extra questions: each answer opens its own follow-up fields -->
+        <div class="cm-options">
+          <fieldset class="cm-toggle">
+            <legend>Are you a business?</legend>
+            <div class="cm-seg">
+              <label><input type="radio" name="business" value="no" checked><span>No</span></label>
+              <label><input type="radio" name="business" value="yes" id="cm-biz-yes"><span>Yes</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="cm-toggle">
+            <legend>Pickup or delivery?</legend>
+            <div class="cm-seg">
+              <label><input type="radio" name="handover" value="pickup" checked><span>Pickup</span></label>
+              <label><input type="radio" name="handover" value="delivery" id="cm-deliver"><span>Delivery</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="cm-more cm-biz">
+          <div class="cm-more-in">
+            <div class="cm-row">
+              <label class="cm-field"><span>Business name</span><input name="company" autocomplete="organization"></label>
+              <label class="cm-field"><span>Website or Instagram <em>optional</em></span><input name="site"></label>
+            </div>
+          </div>
+        </div>
+        <div class="cm-more cm-pickup">
+          <div class="cm-more-in"><p class="cm-note">Collect from our studio in Lavenham, Suffolk. We'll arrange a time when it's ready.</p></div>
+        </div>
+        <div class="cm-more cm-delivery">
+          <div class="cm-more-in">
+            <label class="cm-field"><span>Delivery address</span><input name="address" autocomplete="street-address"></label>
+            <div class="cm-row">
+              <label class="cm-field"><span>Town</span><input name="town" autocomplete="address-level2"></label>
+              <label class="cm-field"><span>Postcode</span><input name="postcode" autocomplete="postal-code"></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-send">
+          <button type="submit" class="cm-submit"><span>Send enquiry</span><i class="cm-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+          <p>We'll reply by email as soon as possible.</p>
+          <p class="cm-error" role="alert" hidden>Sorry, that didn't send. Please try again in a moment.</p>
+          <p class="cm-privacy">We only use your details to reply to your enquiry and, if you go ahead, to make and deliver your order. See our <a href="privacy.html">privacy notice</a>.</p>
+        </div>
+        <div class="cm-thanks" role="status" aria-live="polite" hidden>
+          <span class="kicker">Sent</span>
+          <h3>Thank you, <em>we'll be in touch</em>.</h3>
+          <p>Your enquiry is with us. Expect an email from us soon.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="logo" href="#"><span class="mushi">mushi</span> <em>potters</em></a>
+    <p class="foot-where">Hand thrown in Lavenham, Suffolk</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.instagram.com/mushipotters/" rel="noopener">Instagram</a>
+      <a href="#commissions">Commissions</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="foot-small"><span>&copy; 2026 mushi potters</span><span>Website by <a href="https://benwhitrow.co.uk" rel="noopener">Ben Whitrow</a></span></p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/ceramics.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/commissions.js" defer></script>
+  <script type="module" src="js/bowl.js"></script>
+</body>
+</html>

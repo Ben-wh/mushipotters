@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mushi Potters — mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3ece1;
+    --paper:#faf6ef;
+    --glaze:#1f3346;      /* deep speckled blue */
+    --glaze-2:#2c4a5e;    /* teal-slate wall */
+    --mist:#8fa7b3;
+    --kiln:#ee8a1f;       /* orange handle */
+    --wood:#c98c52;
+    --wood-dark:#8a5a2e;
+    --ink:#1b2530;
+    --pewter:#6f7a7d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1440px;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .serif{font-family:Fraunces,Georgia,serif}
+  a{color:inherit;text-decoration:none}
+
+  /* speckle texture, like the glaze */
+  .speckle{
+    background-color:var(--glaze);
+    background-image:
+      radial-gradient(rgba(255,255,255,.22) 0.8px, transparent 1.2px),
+      radial-gradient(rgba(190,215,230,.14) 1px, transparent 1.6px),
+      radial-gradient(rgba(255,255,255,.08) 0.6px, transparent 1px),
+      radial-gradient(ellipse at 20% 0%, #2f5670 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 100%, #14202c 0%, transparent 55%);
+    background-size:7px 9px, 13px 11px, 5px 5px, 100% 100%, 100% 100%;
+    background-position:0 0, 3px 5px, 1px 2px, 0 0, 0 0;
+  }
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:30px 72px}
+  .logo{display:flex;align-items:center;gap:12px;font-size:26px;letter-spacing:-.01em}
+  .logo .ring{width:26px;height:26px;border-radius:50%;border:6px solid var(--kiln)}
+  .logo em{font-style:italic;font-weight:300}
+  nav ul{display:flex;gap:40px;list-style:none;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  nav ul li.active{border-bottom:2px solid var(--kiln);padding-bottom:4px}
+  .cart{font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+  .cart span{background:var(--kiln);color:#fff;border-radius:99px;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:0;padding:24px 72px 96px;align-items:center}
+  .hero h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:84px;line-height:.98;letter-spacing:-.025em}
+  .hero h1 em{color:var(--glaze-2);font-style:italic}
+  .hero h1 .dot{color:var(--kiln)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--pewter);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--pewter)}
+  .hero p{font-size:18px;line-height:1.65;color:#3c4954;max-width:440px;margin:32px 0 40px}
+  .btns{display:flex;gap:16px;align-items:center}
+  .btn{padding:17px 30px;border-radius:99px;font-size:14px;font-weight:500;letter-spacing:.04em}
+  .btn.primary{background:var(--glaze);color:var(--paper)}
+  .btn.ghost{border:1.5px solid var(--ink)}
+  .hero-img{position:relative;margin-left:40px}
+  .hero-img img{width:100%;height:640px;object-fit:cover;object-position:62% 60%;border-radius:340px 340px 18px 18px;display:block}
+  .badge{position:absolute;left:-46px;bottom:56px;width:150px;height:150px;border-radius:50%;background:var(--kiln);color:#fff;display:grid;place-items:center;text-align:center;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.15;transform:rotate(-8deg);box-shadow:0 18px 40px rgba(31,51,70,.25)}
+  .badge small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px;opacity:.9}
+
+  /* STRIP */
+  .strip{display:flex;justify-content:space-between;padding:22px 72px;color:var(--paper);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+  .strip i{color:var(--kiln);font-style:normal}
+
+  /* SHOP */
+  section{padding:110px 72px}
+  .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
+  .head h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:56px;letter-spacing:-.02em}
+  .head h2 em{font-style:italic;color:var(--glaze-2)}
+  .head a{font-size:14px;border-bottom:1.5px solid var(--kiln);padding-bottom:3px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .card .ph{height:380px;border-radius:14px;overflow:hidden;background:var(--cream);position:relative}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .tag{position:absolute;top:14px;left:14px;background:var(--paper);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+  .card .tag.new{background:var(--kiln);color:#fff}
+  .card .row{display:flex;justify-content:space-between;margin-top:18px;align-items:baseline}
+  .card h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px}
+  .card .price{font-size:15px;color:var(--pewter)}
+  .card .glz{font-size:13px;color:var(--pewter);margin-top:4px;display:flex;gap:8px;align-items:center}
+  .sw{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+  /* GLAZE STORY */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;color:var(--paper);padding:130px 72px}
+  .story h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:64px;line-height:1.02;letter-spacing:-.02em}
+  .story h2 em{color:var(--kiln);font-style:italic}
+  .story p{font-size:18px;line-height:1.7;color:#c9d6de;margin-top:28px;max-width:480px}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .step{border:1px solid rgba(243,236,225,.22);border-radius:16px;padding:30px;background:rgba(10,20,30,.18)}
+  .step b{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:46px;color:var(--kiln);margin-bottom:10px}
+  .step h4{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;margin-bottom:8px}
+  .step span{font-size:14px;line-height:1.6;color:#b7c6cf}
+
+  /* FAMILY */
+  .family{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;align-items:center;background:var(--cream)}
+  .family .ph{height:560px;border-radius:18px;overflow:hidden;position:relative}
+  .family .ph img{width:100%;height:100%;object-fit:cover;object-position:18% 40%;filter:saturate(.95)}
+  .family blockquote{font-family:Fraunces,Georgia,serif;font-weight:300;font-style:italic;font-size:40px;line-height:1.22;letter-spacing:-.01em}
+  .family blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--kiln);font-style:normal}
+  .family .sig{margin-top:28px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--pewter)}
+  .family p{font-size:17px;line-height:1.7;color:#3c4954;margin-top:28px;max-width:500px}
+
+  /* VISIT + NEWSLETTER */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .panel{border-radius:20px;padding:56px}
+  .panel.wood{background:linear-gradient(135deg,#d39a60 0%,#c08046 55%,#a86c38 100%);color:#2a1a0c;position:relative;overflow:hidden}
+  .panel.wood::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(178deg,rgba(90,50,20,.08) 0 2px,transparent 2px 22px);pointer-events:none}
+  .panel h3{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:44px;letter-spacing:-.02em;margin-bottom:26px}
+  .dates li{list-style:none;display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid rgba(42,26,12,.25);font-size:16px}
+  .dates li b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px}
+  .panel.news{background:var(--glaze-2);color:var(--paper)}
+  .panel.news p{font-size:17px;line-height:1.65;color:#cfdbe2;max-width:420px}
+  .field{display:flex;margin-top:36px;background:var(--paper);border-radius:99px;padding:6px}
+  .field span{flex:1;padding:14px 22px;color:#8a949b;font-size:15px}
+  .field b{background:var(--kiln);color:#fff;border-radius:99px;padding:14px 28px;font-weight:500;font-size:14px}
+
+  footer{padding:80px 72px 40px;color:var(--paper)}
+  .fwrap{display:flex;justify-content:space-between;align-items:start}
+  .big{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:120px;letter-spacing:-.04em;line-height:.9}
+  .big em{font-style:italic}
+  .cols{display:flex;gap:80px;font-size:14px;line-height:2.1;color:#c9d6de}
+  .cols h5{color:var(--kiln);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+  .legal{display:flex;justify-content:space-between;margin-top:70px;padding-top:24px;border-top:1px solid rgba(243,236,225,.18);font-size:12px;color:#93a6b2;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo serif"><div class="ring"></div>mushi <em>potters</em></div>
+  <ul>
+    <li class="active">Shop</li><li>Studio</li><li>Glazes</li><li>Our family</li><li>Visit</li>
+  </ul>
+  <div class="cart">Basket <span>2</span></div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">Handthrown stoneware · Family run</div>
+    <h1>Pots made slowly, <em>for</em> everyday rituals<span class="dot">.</span></h1>
+    <p>Small-batch cups, bowls and serving pieces, each thrown by hand and finished in our own speckled glazes. No two quite alike.</p>
+    <div class="btns">
+      <a class="btn primary">Shop the collection</a>
+      <a class="btn ghost">Visit the studio</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="bowls.png" alt="">
+    <div class="badge">New<br>Night Sky<br>glaze<small>Batch 07</small></div>
+  </div>
+</div>
+
+<div class="strip speckle">
+  <span>Wheel thrown</span><i>●</i><span>Food &amp; dishwasher safe</span><i>●</i><span>Fired to 1260°</span><i>●</i><span>Made in our home studio</span><i>●</i><span>Wrapped with care</span>
+</div>
+
+<section>
+  <div class="head">
+    <h2>Fresh from <em>the kiln</em></h2>
+    <a>See all pieces →</a>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="ph"><img src="bowls.png" style="object-position:35% 72%;transform:scale(1.6);transform-origin:32% 66%"><div class="tag new">New</div></div>
+      <div class="row"><h3>Ring cup</h3><span class="price">£38</span></div>
+      <div class="glz"><i class="sw" style="background:#22394f"></i>Night Sky · orange ring</div>
+    </div>
+    <div class="card">
+      <div class="ph"><img src="bowls.png" style="transform:scale(1.7);transform-origin:82% 62%"></div>
+      <div class="row"><h3>Tipped bowl</h3><span class="price">£42</span></div>
+      <div class="glz"><i class="sw" style="background:#3b5f78"></i>Tidepool blue</div>
+    </div>
+    <div class="card">
+      <div class="ph"><img src="bowls.png" style="transform:scale(3.2);transform-origin:22% 72%"><div class="tag">2 left</div></div>
+      <div class="row"><h3>Kiln-orange handle</h3><span class="price">£36</span></div>
+      <div class="glz"><i class="sw" style="background:#ee8a1f"></i>Marigold detail</div>
+    </div>
+    <div class="card">
+      <div class="ph"><img src="bowls.png" style="transform:scale(2.4);transform-origin:44% 68%"></div>
+      <div class="row"><h3>Breakfast bowl</h3><span class="price">£34</span></div>
+      <div class="glz"><i class="sw" style="background:#1f3346"></i>Speckled slate</div>
+    </div>
+  </div>
+</section>
+
+<div class="story speckle">
+  <div>
+    <div class="eyebrow" style="color:#9fb4c0">The glaze</div>
+    <h2>Deep blue, flecked like a <em>night sky</em> over the sea.</h2>
+    <p>Our signature glaze breaks over the rim into a soft rust line, then pools dark at the foot. We mix every batch by hand, so each firing has its own mood.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01</b><h4>Thrown</h4><span>Each piece is thrown on the wheel in our garden studio.</span></div>
+    <div class="step"><b>02</b><h4>Trimmed</h4><span>Feet carved, handles pulled and coiled into rings.</span></div>
+    <div class="step"><b>03</b><h4>Glazed</h4><span>Dipped twice for that speckled, layered depth.</span></div>
+    <div class="step"><b>04</b><h4>Fired</h4><span>Taken to 1260° — sturdy enough for every day.</span></div>
+  </div>
+</div>
+
+<section class="family">
+  <div class="ph"><img src="bowls.png"></div>
+  <div>
+    <div class="eyebrow">Our family</div>
+    <blockquote>We make the kind of pots we want to drink our morning tea from.</blockquote>
+    <div class="sig">— The Mushi family</div>
+    <p>Mushi Potters started at our kitchen table and grew into a little studio at the bottom of the garden. Everything is still made, packed and posted by us.</p>
+    <div class="btns" style="margin-top:36px"><a class="btn ghost">Read our story</a></div>
+  </div>
+</section>
+
+<section class="visit" style="padding-top:110px">
+  <div class="panel wood">
+    <h3>Find us at markets</h3>
+    <ul class="dates">
+      <li><b>Winter Makers Fair</b><span>Sat 19 Dec</span></li>
+      <li><b>Open Studio Weekend</b><span>9–10 Jan</span></li>
+      <li><b>Spring Craft Market</b><span>Sun 14 Mar</span></li>
+    </ul>
+  </div>
+  <div class="panel news speckle" style="background-color:var(--glaze-2)">
+    <h3>Kiln-opening letters</h3>
+    <p>A short note whenever a new batch comes out of the kiln — first look at new glazes, before they hit the shop.</p>
+    <div class="field"><span>your@email.com</span><b>Sign up</b></div>
+  </div>
+</section>
+
+<footer class="speckle">
+  <div class="fwrap">
+    <div class="big">mushi<br><em>potters</em></div>
+    <div class="cols">
+      <div><h5>Shop</h5>Cups &amp; mugs<br>Bowls<br>Serving<br>Seconds</div>
+      <div><h5>Studio</h5>Our family<br>Glazes<br>Commissions<br>Care guide</div>
+      <div><h5>Say hello</h5>Instagram<br>Email us<br>Delivery &amp; returns</div>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Mushi Potters — handmade with care</span><span>Every piece is unique; small variations are part of the charm.</span></div>
+</footer>
+
+</body>
+</html>
