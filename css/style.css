@@ -156,7 +156,9 @@ em { font-style: italic; }
 .hero-title .line:first-child { text-align: left; }
 .hero-title .line:nth-child(2) { text-align: right; }
 .hero-title .line { display: block; padding: 0 .05em .06em; }
-.hero-title .line > span { display: inline-block; transform-origin: 0 0; will-change: transform; }
+/* the padding (cancelled by the margin) makes room for strokes that overhang the text box, like the tail
+   of the italic p: Safari clips them on animated layers otherwise */
+.hero-title .line > span { display: inline-block; padding: .3em; margin: -.3em; transform-origin: 0 0; will-change: transform; }
 .hero-title em { color: var(--cobalt); }
 /* intro: title hidden until measured, then fades in small and centred while the model builds */
 .hero-title { transition: opacity .45s ease; }
@@ -801,24 +803,31 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .checks li:nth-last-child(2) { border-bottom: 0; }
 }
 
-/* narrow laptops and phones on their side: tighten the nav so the links clear the logo */
+/* narrow laptops and tablets: tighten the nav so the links clear the logo */
 @media (min-width: 821px) and (max-width: 980px) {
   .nav { padding-left: 28px; padding-right: 28px; }
   .nav > nav { gap: 22px; }
 }
 
-/* phones on their side: copy on the left half, pot on the right (main.js uses the same query) */
-@media (orientation: landscape) and (max-height: 500px) {
-  .nav { padding-top: 12px; padding-bottom: 12px; }
-  .hero { height: 100svh; min-height: 300px; }
-  .hero-title { right: 48%; justify-content: flex-start; padding: calc(56px + 5svh) 0 0 28px; font-size: min(30svh, 21vw); }
-  .hero-foot { left: 28px; right: 50%; bottom: 16px; grid-template-columns: 1fr; }
-  .piece strong { font-size: 24px; }
-  .piece .kicker, .scroll-cue { display: none; }
-  .glaze { display: flex; min-height: 100svh; padding: 80px 28px 40px; }
-  .glaze-copy { max-width: 50%; }
-  .glaze h2 { font-size: 38px; margin: 12px 0 16px; }
-  .glaze p { font-size: 16px; }
-  .checks { margin-top: 24px; column-gap: 20px; }
-  .checks li { font-size: 15px; gap: 10px; }
+/* phones on their side: a site can't lock rotation, so ask for upright instead. Touch only, and the
+   min-width keeps it away from an upright phone whose keyboard is open */
+.rotate { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) and (hover: none) and (pointer: coarse) {
+  html, html body { overflow: hidden; }
+  .rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 100; /* over everything, the slideshow included */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--white);
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 26px;
+    text-align: center;
+  }
+  .rotate svg { width: 52px; height: 52px; fill: none; stroke: var(--cobalt); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 }

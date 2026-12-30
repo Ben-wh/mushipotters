@@ -20,8 +20,6 @@ const navEl = document.querySelector('.nav');
 const heroPiece = document.querySelector('.hero-foot .piece');
 // phones: the pot gets its own space between the text instead of overlapping it
 const phone = window.matchMedia('(max-width: 820px)');
-// a phone on its side: copy on the left, pot on the right (same query as in style.css)
-const sideways = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -146,11 +144,6 @@ function screenToWorldY(py) {
 //  glaze - the space the section leaves above its copy
 function phoneSlots() {
   const W = stageW;
-  if (sideways.matches) { // stays put beside the copy while the text scrolls
-    const top = navEl.offsetHeight, room = heroEl.offsetHeight - top;
-    const y = top + room * 0.5, h = room * 0.8;
-    return { x: W * 0.75, heroY: y, heroH: h, glazeY: y, glazeH: h };
-  }
   const heroTop = heroEl.getBoundingClientRect().top;
   const titleBottom = heroLine2.getBoundingClientRect().bottom;
   const footTop = heroTop + heroFoot.offsetTop; // offsetTop ignores the foot's fade-in nudge
@@ -159,7 +152,6 @@ function phoneSlots() {
   const zoneBottom = glazeCopy.getBoundingClientRect().top;
   const glazeGap = zoneBottom - zoneTop;
   return {
-    x: W * 0.5,
     heroY: titleBottom + heroGap * 0.54, // a touch low, clear of the tail of the "p"
     heroH: Math.min(heroGap * 0.76, W * 0.8),
     glazeY: zoneTop + glazeGap * 0.5,
@@ -239,8 +231,7 @@ function frame(now) {
   const targetPx = Math.min(Math.max(W * 0.68, textRight + potHalfPx + 48), W - potHalfPx - 24);
   const targetX = (targetPx / W * 2 - 1) * halfW;
   let pScale, baseY;
-  const slotted = phone.matches || sideways.matches;
-  if (slotted) {
+  if (phone.matches) {
     // centre and height in px, eased from the hero slot to the glaze slot; both slots move with
     // the page, so the pot scrolls along with its section rather than sliding over the copy
     const sl = phoneSlots();
@@ -249,7 +240,7 @@ function frame(now) {
     const cw = screenToWorldY(cy);
     pScale = (screenToWorldY(cy - hp / 2) - screenToWorldY(cy + hp / 2)) / (2 * restY);
     baseY = cw - restY * pScale;
-    rig.position.set((sl.x / stageW * 2 - 1) * halfW, cw + (y - restY) * pScale + float, 0);
+    rig.position.set(0, cw + (y - restY) * pScale + float, 0);
     // the Bud Vase label fades as you start scrolling, so the pot never passes over it
     heroPiece.style.opacity = 1 - clamp(p * 3, 0, 1);
   } else {
@@ -275,13 +266,13 @@ function frame(now) {
   );
 
   // glow sits behind the pot's resting spot and fades in as it lands
-  glow.position.set(rig.position.x, slotted ? baseY + restY * pScale : restY - a * 0.2, -2.5);
-  glow.scale.setScalar(slotted ? 6 * pScale : 9);
+  glow.position.set(rig.position.x, phone.matches ? baseY + restY * pScale : restY - a * 0.2, -2.5);
+  glow.scale.setScalar(phone.matches ? 6 * pScale : 9);
   glow.material.opacity = clamp((t - 0.4) / 0.8, 0, 1);
 
   // contact shadow follows the pot; spreads and fades as it lifts
   const lift = clamp((y - restY) / 2.5, 0, 1);
-  const gs = slotted ? pScale : 1;
+  const gs = phone.matches ? pScale : 1;
   ground.position.set(rig.position.x + 0.12 * gs, baseY + 0.002, 0);
   ground.scale.set((2.3 + lift * 1.5) * gs, (1.3 + lift * 0.8) * gs, 1);
   ground.material.opacity = (1 - a) * (1 - lift);
@@ -319,14 +310,15 @@ function gatherWords() {
   words.forEach((w) => { w.style.transition = 'none'; w.style.transform = 'none'; });
   const rects = words.map((w) => w.getBoundingClientRect());
   const vw = window.innerWidth, vh = window.innerHeight;
-  const gap = 0.3 * (rects[0].height / 0.82); // ~a word space at the big size
-  const full = rects[0].width + rects[1].width + gap;
+  const pad = parseFloat(getComputedStyle(words[0]).paddingLeft); // room for overhanging strokes, not part of the word
+  const gap = 0.3 * ((rects[0].height - 2 * pad) / 0.82); // ~a word space at the big size
+  const full = rects[0].width + rects[1].width - 4 * pad + gap;
   const s = Math.min(0.5, (vw * 0.42) / full);
   let x = (vw - full * s) / 2;
   rects.forEach((r, i) => {
     const top = vh / 2 - (r.height * s) / 2;
-    words[i].style.transform = `translate(${x - r.left}px, ${top - r.top}px) scale(${s})`;
-    x += (r.width + gap) * s;
+    words[i].style.transform = `translate(${x - pad * s - r.left}px, ${top - r.top}px) scale(${s})`;
+    x += (r.width - 2 * pad + gap) * s;
   });
   void words[0].offsetWidth; // commit before any transition is added
 }
