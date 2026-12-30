@@ -296,7 +296,6 @@ window.addEventListener('keydown', blockWhileLocked);
 /* ---------- intro: "mushi potters" while the model builds, then out into the hero ---------- */
 const root = document.documentElement;
 const words = [...document.querySelectorAll('.hero-title .line > span')];
-const nextFrame = () => new Promise((r) => { requestAnimationFrame(() => r()); setTimeout(r, 60); });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // FLIP: measure each word where it ends up, then transform it into one small centred line.

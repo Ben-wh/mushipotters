@@ -1,11 +1,6 @@
 :root {
-  --paper: #faf6ef;
-  --cream: #f3ece1;
-  --glaze: #1f3346;
-  --slate: #2c4a5e;
   --kiln: #ee8a1f;
   --ink: #1b2530;
-  --pewter: #6f7a7d;
   --mist: #5d6873;
   --cobalt: #1724a0;
   --line: rgba(27, 37, 48, .12);
@@ -62,7 +57,6 @@ em { font-style: italic; }
 .nav > nav { display: flex; gap: 38px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .nav > nav a { opacity: .85; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color .25s ease, opacity .25s ease; }
 .nav > nav a:hover, .nav > nav a:focus-visible { color: var(--cobalt); opacity: 1; }
-.nav > nav a.active { border-color: var(--kiln); opacity: 1; }
 
 /* ---------- phone menu ---------- */
 .burger { display: none; }
@@ -163,7 +157,6 @@ em { font-style: italic; }
 .hero-title .line { display: block; padding: 0 .05em .06em; }
 .hero-title .line > span { display: inline-block; transform-origin: 0 0; will-change: transform; }
 .hero-title em { color: var(--cobalt); }
-.hero-title i { font-style: normal; color: var(--kiln); }
 /* intro: title hidden until measured, then fades in small and centred while the model builds */
 .hero-title { transition: opacity .45s ease; }
 .intro .hero-title { opacity: 0; }
@@ -417,7 +410,7 @@ em { font-style: italic; }
 /* fields: a small caps label over a single underline */
 .cm-field { display: flex; flex-direction: column; gap: 8px; }
 .cm-field > span, .cm-form legend { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--ink); }
-.cm-field em, .cm-form legend em { font-style: normal; font-weight: 400; letter-spacing: .1em; color: var(--mist); text-transform: none; margin-left: 6px; }
+.cm-field em { font-style: normal; font-weight: 400; letter-spacing: .1em; color: var(--mist); text-transform: none; margin-left: 6px; }
 .cm-field input, .cm-field textarea {
   width: 100%;
   border: 0;
@@ -512,7 +505,6 @@ em { font-style: italic; }
 /* ---------- privacy notice page ---------- */
 .pv { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 160px 32px 120px; }
 .pv h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 18px; }
-.pv h1 em { color: var(--cobalt); }
 .pv-updated { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--mist); margin-bottom: 40px; }
 .pv-lead { font-size: 18px; line-height: 1.7; color: var(--ink); padding-bottom: 40px; border-bottom: 1px solid var(--line); }
 .pv h2 { display: flex; gap: 16px; align-items: baseline; font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 48px 0 14px; }
@@ -655,7 +647,6 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .about-more h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 32px; }
 .about-more h2 em { color: var(--cobalt); }
 .about-more p { font-size: 18px; line-height: 1.7; color: var(--mist); max-width: 30em; }
-.about-more p + p { margin-top: 18px; }
 /* pull-quote: a big hanging cobalt quote mark, the line in the soft wavy italic, a small caption */
 .mushi-quote {
   position: relative;
@@ -798,4 +789,11 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .commissions { grid-template-columns: 1fr; row-gap: 56px; padding: 90px 22px 90px; }
   .cm-row, .cm-options { grid-template-columns: 1fr; }
   .cm-field input, .cm-field textarea { font-size: 18px; }
+}
+
+/* very narrow (small phones, or zoomed in): the two-column list can't shrink any further and would
+   push the whole page wider than the screen, so stack it */
+@media (max-width: 350px) {
+  .checks { grid-template-columns: 1fr; }
+  .checks li:nth-last-child(2) { border-bottom: 0; }
 }

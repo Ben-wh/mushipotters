@@ -13,15 +13,6 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
  */
 
 /* ---------- small helpers ---------- */
-function mulberry32(a) {
-  return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const rand = mulberry32(11);
 const M4 = () => new THREE.Matrix4();
 const T = (x, y, z) => M4().makeTranslation(x, y, z);
 const R = (x, y, z) => M4().makeRotationFromEuler(new THREE.Euler(x, y, z));
