@@ -20,6 +20,8 @@ const navEl = document.querySelector('.nav');
 const heroPiece = document.querySelector('.hero-foot .piece');
 // phones: the pot gets its own space between the text instead of overlapping it
 const phone = window.matchMedia('(max-width: 820px)');
+// a phone on its side: copy on the left, pot on the right (same query as in style.css)
+const sideways = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -113,8 +115,13 @@ async function buildPot() {
 }
 
 /* ---------- layout ---------- */
+// Sized from the canvas's own CSS box, never window.innerHeight: on phones that changes as the
+// address bar slides away while the box doesn't, and the mismatch stretches the pot.
+let stageW = 0, stageH = 0;
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h || (w === stageW && h === stageH)) return false; // setSize clears the canvas, so skip no-ops
+  stageW = w; stageH = h;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   // pull back on narrow screens so the pot always fits
@@ -125,19 +132,25 @@ function resize() {
   refCam.copy(camera);
   refCam.lookAt(lookAt);
   refCam.updateMatrixWorld();
+  return true;
 }
 const refCam = new THREE.PerspectiveCamera();
 const _v = new THREE.Vector3();
 // world y where a screen row (px) meets the plane the pot stands in (z = 0)
 function screenToWorldY(py) {
-  _v.set(0, 1 - (2 * py) / window.innerHeight, 0.5).unproject(refCam).sub(refCam.position);
+  _v.set(0, 1 - (2 * py) / stageH, 0.5).unproject(refCam).sub(refCam.position);
   return refCam.position.y + _v.y * (-refCam.position.z / _v.z);
 }
 // Phone layout, in screen px for the current scroll position:
 //  hero  - the gap between the "potters" line and the Bud Vase label
 //  glaze - the space the section leaves above its copy
 function phoneSlots() {
-  const W = window.innerWidth;
+  const W = stageW;
+  if (sideways.matches) { // stays put beside the copy while the text scrolls
+    const top = navEl.offsetHeight, room = heroEl.offsetHeight - top;
+    const y = top + room * 0.5, h = room * 0.8;
+    return { x: W * 0.75, heroY: y, heroH: h, glazeY: y, glazeH: h };
+  }
   const heroTop = heroEl.getBoundingClientRect().top;
   const titleBottom = heroLine2.getBoundingClientRect().bottom;
   const footTop = heroTop + heroFoot.offsetTop; // offsetTop ignores the foot's fade-in nudge
@@ -146,14 +159,16 @@ function phoneSlots() {
   const zoneBottom = glazeCopy.getBoundingClientRect().top;
   const glazeGap = zoneBottom - zoneTop;
   return {
-    heroY: titleBottom + heroGap * 0.5,
-    heroH: Math.min(heroGap * 0.7, W * 0.68),
+    x: W * 0.5,
+    heroY: titleBottom + heroGap * 0.54, // a touch low, clear of the tail of the "p"
+    heroH: Math.min(heroGap * 0.76, W * 0.8),
     glazeY: zoneTop + glazeGap * 0.5,
     glazeH: Math.min(glazeGap * 0.72, W * 0.68),
   };
 }
-window.addEventListener('resize', resize);
 resize();
+// watches the canvas box itself; redraw at once because resizing blanks it
+new ResizeObserver(() => { if (resize()) renderer.render(scene, camera); }).observe(canvas);
 
 /* ---------- motion helpers ---------- */
 const clamp = THREE.MathUtils.clamp;
@@ -210,7 +225,7 @@ function frame(now) {
   const tumbleZ = lerp(-1.4, 0, settle);
 
   // ---- scroll choreography ----
-  const p = forcedP ?? window.scrollY / window.innerHeight;     // 0 at top, 1 = one screen down
+  const p = forcedP ?? window.scrollY / heroEl.offsetHeight;    // 0 at top, 1 = past the hero
   const a = easeInOut(clamp(p, 0, 1));
   const wide = camera.aspect > 1;
   const float = t > 2 ? Math.sin((t - 2) * 1.4) * 0.06 * a : 0;
@@ -224,7 +239,8 @@ function frame(now) {
   const targetPx = Math.min(Math.max(W * 0.68, textRight + potHalfPx + 48), W - potHalfPx - 24);
   const targetX = (targetPx / W * 2 - 1) * halfW;
   let pScale, baseY;
-  if (phone.matches) {
+  const slotted = phone.matches || sideways.matches;
+  if (slotted) {
     // centre and height in px, eased from the hero slot to the glaze slot; both slots move with
     // the page, so the pot scrolls along with its section rather than sliding over the copy
     const sl = phoneSlots();
@@ -233,7 +249,7 @@ function frame(now) {
     const cw = screenToWorldY(cy);
     pScale = (screenToWorldY(cy - hp / 2) - screenToWorldY(cy + hp / 2)) / (2 * restY);
     baseY = cw - restY * pScale;
-    rig.position.set(0, cw + (y - restY) * pScale + float, 0);
+    rig.position.set((sl.x / stageW * 2 - 1) * halfW, cw + (y - restY) * pScale + float, 0);
     // the Bud Vase label fades as you start scrolling, so the pot never passes over it
     heroPiece.style.opacity = 1 - clamp(p * 3, 0, 1);
   } else {
@@ -259,13 +275,13 @@ function frame(now) {
   );
 
   // glow sits behind the pot's resting spot and fades in as it lands
-  glow.position.set(rig.position.x, phone.matches ? baseY + restY * pScale : restY - a * 0.2, -2.5);
-  glow.scale.setScalar(phone.matches ? 6 * pScale : 9);
+  glow.position.set(rig.position.x, slotted ? baseY + restY * pScale : restY - a * 0.2, -2.5);
+  glow.scale.setScalar(slotted ? 6 * pScale : 9);
   glow.material.opacity = clamp((t - 0.4) / 0.8, 0, 1);
 
   // contact shadow follows the pot; spreads and fades as it lifts
   const lift = clamp((y - restY) / 2.5, 0, 1);
-  const gs = phone.matches ? pScale : 1;
+  const gs = slotted ? pScale : 1;
   ground.position.set(rig.position.x + 0.12 * gs, baseY + 0.002, 0);
   ground.scale.set((2.3 + lift * 1.5) * gs, (1.3 + lift * 0.8) * gs, 1);
   ground.material.opacity = (1 - a) * (1 - lift);
